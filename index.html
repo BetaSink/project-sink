@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project SINK – Offizielle Beta & Release</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(120deg, #0c0f14, #1a1d24);
+      color: #fff;
+      overflow-x: hidden;
+    }
+    a { color: #c40000; text-decoration: none; }
+
+    header {
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(135deg, #0c0f14, #1a1d24);
+      position: relative;
+      overflow: hidden;
+    }
+    header h1 {
+      font-size: 4rem;
+      margin: 0;
+    }
+    header p {
+      font-size: 1.5rem;
+      margin: 15px 0;
+    }
+    .btn {
+      padding: 15px 30px;
+      background: #c40000;
+      color: #fff;
+      font-weight: bold;
+      border-radius: 8px;
+      margin-top: 20px;
+      transition: background 0.3s;
+    }
+    .btn:hover { background: #ff1c1c; }
+
+    #countdown {
+      margin-top: 20px;
+      font-size: 1.5rem;
+      color: #ff4c4c;
+    }
+
+    .section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .section h2 {
+      font-size: 2.5rem;
+      border-left: 6px solid #c40000;
+      padding-left: 15px;
+      margin-bottom: 20px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #1a1d24;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 30px #c40000;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      margin-top: 20px;
+    }
+    .timeline-item {
+      background: #1a1d24;
+      padding: 20px;
+      border-left: 6px solid #c40000;
+      border-radius: 8px;
+      transition: transform 0.5s, opacity 0.5s;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .timeline-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #777;
+      background: #0c0f14;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>PROJECT SINK</h1>
+    <p>Beta für Streamer 2027 – Release für alle 2028</p>
+    <a href="#beta" class="btn">Beta-Anfrage senden</a>
+    <div id="countdown"></div>
+  </header>
+
+  <div class="section" id="about">
+    <h2>Worum geht es?</h2>
+    <p>Project SINK ist ein Sabotage-Survival-Spiel auf einem gigantischen Schiff. Alleine oder im 4-Spieler-Squad sabotierst du Systeme, zerstörst Decks und kämpfst gegen NPC-Sucher, die dich aufhalten wollen. Je mehr Schaden du anrichtest, desto schneller sinkt das Schiff.</p>
+  </div>
+
+  <div class="section" id="features">
+    <h2>Features</h2>
+    <div class="cards">
+      <div class="card"><h3>⚙️ Sabotage-System</h3><p>Repariere oder zerstöre Wasserrohre, Stromleitungen, Ventile und Maschinen.</p></div>
+      <div class="card"><h3>🤖 Gegner-KI</h3><p>Sucher patrouillieren, reparieren Schäden und sperren Spieler ein.</p></div>
+      <div class="card"><h3>🌊 Dynamisches Sinken</h3><p>Der Wasserpegel steigt mit jedem sabotierten Deck und jede Aktion verändert das Schiff.</p></div>
+      <div class="card"><h3>🛠️ Squad-Koop</h3><p>Spiele alleine oder mit bis zu vier Spielern zusammen.</p></div>
+    </div>
+  </div>
+
+  <div class="section" id="roadmap">
+    <h2>Roadmap</h2>
+    <div class="timeline">
+      <div class="timeline-item">2027: Exklusive Beta für Streamer</div>
+      <div class="timeline-item">2028: Offizielles Release für alle Spieler</div>
+    </div>
+  </div>
+
+  <div class="section" id="beta">
+    <h2>Beta & Kontakt</h2>
+    <p>Für Fragen, Vorschläge oder Beta-Anmeldungen:</p>
+    <p style="font-weight:bold;"><a href="mailto:contact.projectsink@protonmail.com">contact.projectsink@protonmail.com</a></p>
+  </div>
+
+  <footer>
+    © 2025 Project SINK – All Rights Reserved.
+  </footer>
+
+  <script>
+    const countdown = document.getElementById('countdown');
+    const betaDate = new Date('Jan 1, 2027 00:00:00').getTime();
+
+    const interval = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = betaDate - now;
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+      countdown.innerHTML = `Streamer Beta startet in: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+      if(distance < 0){ clearInterval(interval); countdown.innerHTML = 'Streamer Beta läuft jetzt!'; }
+    }, 1000);
+
+    const timelineItems = document.querySelectorAll('.timeline-item');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add('visible'); } });
+    }, { threshold: 0.2 });
+    timelineItems.forEach(item => observer.observe(item));
+  </script>
+</body>
+</html>
+
